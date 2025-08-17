@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <h1>Analysis Result</h1>
+    <div class="summary" style="margin:1rem 0">
+      {% for k, v in analysis.summary.items() %}
+        <div><strong>{{ k }}:</strong> <span style="word-break:break-all">{{ v }}</span></div>
+      {% endfor %}
+    </div>
+
+    <h2>Checks</h2>
+    <ul>
+    {% for c in analysis.checks %}
+      <li class="status-{{ c.status }}"><strong>[{{ c.key }}]</strong> {{ c.details }}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>Score</h2>
+    <p><strong>{{ analysis.risk_score }}/100</strong> – {{ analysis.verdict }}</p>
+
+    <p><a class="btn" href="{{ url_for('index') }}">Analyze another</a></p>
+  </div>
+{% endblock %}

@@ -1,0 +1,7 @@
+From: Bob <bob@example.com>
+Return-Path: <bounce@example.com>
+Message-ID: <CAF12345@mail.example.com>
+Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
+Received: from mail.example.com (mail.example.com. [203.0.113.10])
+	by mx.google.com with ESMTPS id x for <you@gmail.com>;
+	Mon, 01 Jan 2024 12:34:56 -0700 (PDT)

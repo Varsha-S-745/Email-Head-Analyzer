@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Header Analyzer</title>
+  <style>
+    :root { --bg:#0b1020; --fg:#e7ecff; --muted:#a9b1d6; --card:#111633; --accent:#7aa2f7; --danger:#ff6b6b; --warn:#ffb020; --ok:#2ecc71; }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+    .container{max-width:980px;margin:2rem auto;padding:0 1rem}
+    .card{background:var(--card);border:1px solid #1a2147;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:1.25rem}
+    h1{font-size:1.8rem;margin:0 0 1rem}
+    h2{font-size:1.2rem;margin:1.25rem 0 .75rem;color:var(--muted)}
+    textarea{width:100%;min-height:220px;background:#0a0f22;color:var(--fg);border:1px solid #1a2147;border-radius:12px;padding:.75rem;resize:vertical}
+    .row{display:grid;gap:1rem;grid-template-columns:1fr}
+    @media(min-width:840px){.row{grid-template-columns:2fr 1fr}}
+    label{display:block;margin:.5rem 0 .25rem;color:var(--muted)}
+    input[type=file]{width:100%;padding:.5rem;background:#0a0f22;color:var(--muted);border:1px solid #1a2147;border-radius:10px}
+    .btn{background:var(--accent);color:#081226;border:none;border-radius:12px;padding:.75rem 1rem;font-weight:600;cursor:pointer}
+    .btn:hover{filter:brightness(1.1)}
+    .badge{display:inline-block;padding:.2rem .45rem;border-radius:999px;font-size:.8rem;border:1px solid #2a2f57;background:#0a0f22;color:var(--muted)}
+    .grid{display:grid;gap:.5rem}
+    .flash{padding:.75rem;border-radius:10px;margin-bottom:1rem}
+    .error{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4)}
+    footer{margin:2rem 0;color:var(--muted);font-size:.9rem;text-align:center}
+    .status-pass{color:var(--ok)} .status-fail{color:var(--danger)} .status-warn{color:var(--warn)} .status-info{color:var(--muted)} .status-unknown{color:#c7c7c7}
+    .summary{display:grid;grid-template-columns:1fr;gap:.75rem}
+    @media(min-width:720px){.summary{grid-template-columns:1fr 1fr}}
+    .summary div{background:#0a0f22;border:1px solid #1a2147;border-radius:12px;padding:.5rem .75rem}
+    code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+  </style>
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>Made for security labs · Email Header Analyzer</footer>
+  </div>
+</body>
+</html>

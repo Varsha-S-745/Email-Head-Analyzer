@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <h1>Email Header Analyzer</h1>
+    <p class="badge">Paste raw headers or upload a .eml file</p>
+    <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+      <div class="row">
+        <div>
+          <label for="headers">Raw headers</label>
+          <textarea id="headers" name="headers" placeholder="From: Alice <alice@example.com>&#10;Return-Path: &lt;bounce@example.com&gt;&#10;Authentication-Results: spf=pass dkim=pass dmarc=pass&#10;Received: from ..."></textarea>
+        </div>
+        <div>
+          <label for="eml_file">Or upload .eml</label>
+          <input type="file" id="eml_file" name="eml_file" accept=".eml,text/plain">
+          <div style="margin-top:1rem">
+            <button class="btn" type="submit">Analyze</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <h2>Tip</h2>
+    <div class="grid">
+      <div>In Gmail: open the email ➜ More (⋮) ➜ <em>Show original</em> ➜ Copy headers.</div>
+      <div>In Outlook: File ➜ Properties ➜ <em>Internet headers</em>.</div>
+    </div>
+  </div>
+{% endblock %}
