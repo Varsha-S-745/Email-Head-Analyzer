@@ -15,23 +15,11 @@ It parses common authentication results (SPF, DKIM, DMARC), inspects the `Receiv
 - JSON API (`POST /api/analyze`) for programmatic use
 - Dockerfile and tests included
 
-## Project Structure
-email-header-analyzer/
-├─ app.py
-├─ analyzer.py
-├─ utils.py
-├─ requirements.txt
-├─ Dockerfile
-├─ docker-compose.yml
-├─ templates/
-│  ├─ base.html
-│  ├─ index.html
-│  └─ result.html
-├─ static/
-│  └─ app.js
-├─ tests/
-│  ├─ test_basic.py
-
+# Purpose
+The purpose of the **Email Header Analyzer** project is to provide a simple yet effective tool for analyzing raw email headers in order to detect signs of spoofing, phishing, and other malicious activities.
+It helps users (security teams, system admins, or individuals) quickly understand hidden technical details in email headers without deep expertise.
+By parsing headers and evaluating SPF, DKIM, and DMARC along with DNS checks, the tool highlights anomalies that could indicate forged senders or compromised email flows.
+It serves as a lightweight email security assistant, bridging the gap between complex email authentication standards and user-friendly security insights.
 
 ## Advantages
 - Security : Detects spoofing & phishing attempts via header analysis
